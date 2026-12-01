@@ -103,6 +103,11 @@ source ~/env_openvino/bin/activate
 
 # Install OpenVINO conversion tools from requirements file
 # Use the included requirements file (or download from robot-claw repo)
+# Before installing the Python dependencies, update the following version
+# constraints in `qwen3_vl_openvino_requirements.txt`:
+# - `click>=8.4.2,<9`
+# - `hf-xet>=1.5.2,<2.0`
+# - `huggingface_hub>=1.31.0,<2.0`
 pip install -r ~/edge-ai-suites/robotics-ai-suite/pipelines/openclaw-agenticros-demo/requirements/qwen3_vl_openvino_requirements.txt --extra-index-url https://download.pytorch.org/whl/cpu
 
 # Convert the model
@@ -312,7 +317,14 @@ git submodule update --init openclaw
 cd openclaw
 
 # Install pnpm if not already installed
-npm install -g pnpm
+# # Check the pnpm version required by this project.
+node -p "require('./package.json').packageManager"
+
+# example
+node -p "require('./package.json').packageManager"
+pnpm@11.2.2+sha512.36e6621fad506178936455e70247b8808ef4ec25797a9f437a93281a020484e2607f6a469a22e982987c3dbb8866e3071514ab10a4a1749e06edcd1ec118436f
+
+npm install -g pnpm@11.2.2
 
 # Install dependencies and build OpenClaw
 pnpm install
